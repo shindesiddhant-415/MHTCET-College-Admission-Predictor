@@ -185,8 +185,8 @@ def build_pdf_report():
         [Paragraph("Sr.", table_header_style), Paragraph("Student Name", table_header_style), Paragraph("PRN", table_header_style), Paragraph("Roll", table_header_style), Paragraph("Project Role / Contribution", table_header_style)],
         [Paragraph("1", table_cell_style), Paragraph("Dipti Patil", table_cell_bold), Paragraph("202401040161", table_cell_style), Paragraph("161", table_cell_style), Paragraph("Data Engineering Lead (PDF Extraction, Regex Normalization & Seat Matrix)", table_cell_style)],
         [Paragraph("2", table_cell_style), Paragraph("Rohan Burande", table_cell_bold), Paragraph("202401040188", table_cell_style), Paragraph("188", table_cell_style), Paragraph("Quality Analyst & Testing Lead (Data Validation, Pytest Suite & Source Traceability)", table_cell_style)],
-        [Paragraph("3", table_cell_style), Paragraph("Samadhan Kendhale", table_cell_bold), Paragraph("202401040243", table_cell_style), Paragraph("243", table_cell_style), Paragraph("Full-Stack & Frontend Lead (React 18 SPA UI & FastAPI REST Backend)", table_cell_style)],
-        [Paragraph("4", table_cell_style), Paragraph("Siddhant Shinde", table_cell_bold), Paragraph("202401040250", table_cell_style), Paragraph("250", table_cell_style), Paragraph("Lead ML & AI Engineer (Feature Engineering, Algorithm Benchmarking & Recommender)", table_cell_style)],
+        [Paragraph("3", table_cell_style), Paragraph("Samadhan Kendhale", table_cell_bold), Paragraph("202401040243", table_cell_style), Paragraph("243", table_cell_style), Paragraph("Lead ML & AI Engineer (Feature Engineering, Algorithm Benchmarking & Recommender)", table_cell_style)],
+        [Paragraph("4", table_cell_style), Paragraph("Siddhant Shinde", table_cell_bold), Paragraph("202401040250", table_cell_style), Paragraph("250", table_cell_style), Paragraph("Full-Stack & Frontend Lead (React 18 SPA UI & FastAPI REST Backend)", table_cell_style)],
     ]
     t_team = Table(team_data, colWidths=[24, 85, 75, 32, 271])
     t_team.setStyle(TableStyle([
@@ -468,11 +468,7 @@ def build_pdf_report():
     # Build the document
     doc.build(story, canvasmaker=NumberedCanvas)
     
-    # Also save a copy to project_report.pdf
-    import shutil
-    shutil.copyfile(PDF_OUTPUT_1, PDF_OUTPUT_2)
-    
-    print(f"[OK] Report PDF successfully created:\n  - {PDF_OUTPUT_1}\n  - {PDF_OUTPUT_2}")
+    print(f"[OK] Report PDF successfully created:\n  - {PDF_OUTPUT_1}")
 
 if __name__ == "__main__":
     build_pdf_report()

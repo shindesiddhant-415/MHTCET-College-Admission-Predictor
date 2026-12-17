@@ -255,14 +255,14 @@ export default function DatasetInfoTab() {
                 <td style={{ fontWeight: 600, color: '#00296b' }}>Samadhan Kendhale</td>
                 <td><code>202401040243</code></td>
                 <td>243</td>
-                <td>Full-Stack & Frontend Lead (React 18 SPA UI & FastAPI REST Backend)</td>
+                <td>Lead ML & AI Engineer (Feature Engineering, Algorithm Benchmarking & Recommender)</td>
               </tr>
               <tr>
                 <td><strong>4</strong></td>
                 <td style={{ fontWeight: 600, color: '#00296b' }}>Siddhant Shinde</td>
                 <td><code>202401040250</code></td>
                 <td>250</td>
-                <td>Lead ML & AI Engineer (Feature Engineering, Algorithm Benchmarking & Recommender)</td>
+                <td>Full-Stack & Frontend Lead (React 18 SPA UI & FastAPI REST Backend)</td>
               </tr>
             </tbody>
           </table>
