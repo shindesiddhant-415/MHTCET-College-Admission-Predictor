@@ -24,19 +24,24 @@ def generate_evaluation_visualizations(
     os.makedirs(results_dir, exist_ok=True)
     os.makedirs("report/screenshots", exist_ok=True)
     
-    df = pd.read_csv(dataset_path)
+    df = pd.read_csv(dataset_path, dtype={"institute_code": str, "course_code": str})
     test_df = df[df["year_num"] == 2026].copy()
-    
-    pipeline = joblib.load(model_path)
-    feature_cols = [
+
+    cat_features = [
         "institute_code", "course_code", "branch_name", "cap_round",
-        "seat_pool", "seat_category_code", "stage_code",
+        "seat_pool", "seat_category_code", "stage_code"
+    ]
+    for c in cat_features:
+        test_df[c] = test_df[c].astype(str)
+
+    pipeline = joblib.load(model_path)
+    feature_cols = cat_features + [
         "prev_year_percentile", "prev_year_merit_no", "prev_year_intake",
         "percentile_trend", "intake_change"
     ]
-    
+
     y_test = test_df["cutoff_percentile"].values
-    y_pred = pipeline.predict(test_df[feature_cols])
+    y_pred = np.clip(pipeline.predict(test_df[feature_cols]), 0.0, 100.0)
     residuals = y_test - y_pred
     test_df["predicted"] = y_pred
     test_df["residual"] = residuals
@@ -104,8 +109,15 @@ def generate_evaluation_visualizations(
     plt.savefig(p4, dpi=200)
     plt.close()
     
-    # 5. MAE by Engineering Branch
-    branch_mae = test_df.groupby("branch_name")["abs_error"].mean().sort_values(ascending=False).reset_index()
+    # 5. MAE by Top 10 Engineering Branches (by volume)
+    top_branches = test_df["branch_name"].value_counts().head(10).index
+    branch_mae = (
+        test_df[test_df["branch_name"].isin(top_branches)]
+        .groupby("branch_name")["abs_error"]
+        .mean()
+        .sort_values(ascending=False)
+        .reset_index()
+    )
     plt.figure(figsize=(8, 4.5))
     sns.barplot(data=branch_mae, y="branch_name", x="abs_error", palette="viridis")
     plt.title("Mean Absolute Error by Engineering Branch", fontsize=12, fontweight='bold')
@@ -116,26 +128,39 @@ def generate_evaluation_visualizations(
     plt.savefig(p5, dpi=200)
     plt.close()
     
-    # 6. Feature Importance / Linear Coefficients
-    regressor = pipeline.named_steps["reg"]
-    preprocessor = pipeline.named_steps["prep"]
+    # 6. Feature Importance (Permutation Importance or Linear Coefficients)
     try:
-        feature_names = preprocessor.get_feature_names_out()
-        if hasattr(regressor, "coef_"):
+        regressor = pipeline.named_steps["reg"] if hasattr(pipeline, "named_steps") else None
+        preprocessor = pipeline.named_steps["prep"] if hasattr(pipeline, "named_steps") else None
+        if regressor is not None and hasattr(regressor, "coef_"):
+            feature_names = preprocessor.get_feature_names_out()
             coefs = regressor.coef_
             df_feat = pd.DataFrame({"feature": feature_names, "importance": np.abs(coefs)})
             df_feat = df_feat.sort_values(by="importance", ascending=False).head(15)
-            
-            plt.figure(figsize=(8, 5))
-            sns.barplot(data=df_feat, y="feature", x="importance", palette="magma")
-            plt.title("Top Feature Importances / Coefficients (Ridge)", fontsize=12, fontweight='bold')
-            plt.xlabel("Absolute Coefficient Weight", fontsize=10)
-            plt.ylabel("Feature", fontsize=10)
-            plt.tight_layout()
-            p6 = os.path.join(results_dir, "feature_importance.png")
-            plt.savefig(p6, dpi=200)
-            plt.savefig("report/screenshots/feature_importance.png", dpi=200)
-            plt.close()
+            model_label = type(regressor).__name__
+        else:
+            from sklearn.inspection import permutation_importance
+            sample_df = test_df.sample(n=min(3000, len(test_df)), random_state=42)
+            perm = permutation_importance(
+                pipeline, sample_df[feature_cols], sample_df["cutoff_percentile"],
+                n_repeats=3, random_state=42, scoring="neg_mean_absolute_error"
+            )
+            df_feat = pd.DataFrame({
+                "feature": feature_cols,
+                "importance": np.maximum(0.0, perm.importances_mean)
+            }).sort_values(by="importance", ascending=False)
+            model_label = type(pipeline).__name__
+
+        plt.figure(figsize=(8, 5))
+        sns.barplot(data=df_feat, y="feature", x="importance", hue="feature", legend=False, palette="magma")
+        plt.title(f"Top Feature Importances ({model_label})", fontsize=12, fontweight='bold')
+        plt.xlabel("Importance Score (MAE Impact)", fontsize=10)
+        plt.ylabel("Feature", fontsize=10)
+        plt.tight_layout()
+        p6 = os.path.join(results_dir, "feature_importance.png")
+        plt.savefig(p6, dpi=200)
+        plt.savefig("report/screenshots/feature_importance.png", dpi=200)
+        plt.close()
     except Exception as e:
         print(f"Feature importance plot note: {e}")
         

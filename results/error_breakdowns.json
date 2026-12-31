@@ -1,0 +1,160 @@
+{
+  "selected_model": "HistGradientBoosting (Residual Delta)",
+  "validation_year": "2025-26",
+  "test_year": "2026-27",
+  "test_records": 55069,
+  "rows_with_history": 128112,
+  "rows_lacking_history": 105207,
+  "seed_year_rows_2023": 49225,
+  "uncertainty_80pct_interval": 16.3193,
+  "by_round": [
+    {
+      "cap_round": "1",
+      "count": 26764,
+      "mae": 8.6398,
+      "rmse": 12.7395
+    },
+    {
+      "cap_round": "2",
+      "count": 15802,
+      "mae": 10.8752,
+      "rmse": 15.2653
+    },
+    {
+      "cap_round": "3",
+      "count": 8302,
+      "mae": 10.2502,
+      "rmse": 14.5946
+    },
+    {
+      "cap_round": "4",
+      "count": 4201,
+      "mae": 9.2951,
+      "rmse": 14.1577
+    }
+  ],
+  "by_branch": [
+    {
+      "branch_name": "Computer Engineering",
+      "count": 8440,
+      "mae": 7.9985,
+      "rmse": 12.4002
+    },
+    {
+      "branch_name": "Electronics and Telecommunication Engg",
+      "count": 6651,
+      "mae": 8.636,
+      "rmse": 12.9123
+    },
+    {
+      "branch_name": "Mechanical Engineering",
+      "count": 6209,
+      "mae": 12.4341,
+      "rmse": 16.1845
+    },
+    {
+      "branch_name": "Civil Engineering",
+      "count": 5033,
+      "mae": 12.2149,
+      "rmse": 15.9132
+    },
+    {
+      "branch_name": "Information Technology",
+      "count": 4837,
+      "mae": 6.9391,
+      "rmse": 11.3544
+    },
+    {
+      "branch_name": "Computer Science and Engineering",
+      "count": 4716,
+      "mae": 10.0485,
+      "rmse": 14.5126
+    },
+    {
+      "branch_name": "Electrical Engineering",
+      "count": 4009,
+      "mae": 11.2738,
+      "rmse": 14.9191
+    },
+    {
+      "branch_name": "Artificial Intelligence and Data Science",
+      "count": 2598,
+      "mae": 7.7768,
+      "rmse": 12.5321
+    },
+    {
+      "branch_name": "Artificial Intelligence and Machine Learning",
+      "count": 1336,
+      "mae": 9.9627,
+      "rmse": 14.1966
+    },
+    {
+      "branch_name": "Computer Science and Engineering(Artificial Intelligence and Machine Learning)",
+      "count": 1329,
+      "mae": 8.2313,
+      "rmse": 12.626
+    }
+  ],
+  "by_category": [
+    {
+      "seat_category_code": "GOPENH",
+      "count": 3913,
+      "mae": 10.3479,
+      "rmse": 14.1284
+    },
+    {
+      "seat_category_code": "GOPENO",
+      "count": 3482,
+      "mae": 10.0311,
+      "rmse": 14.1916
+    },
+    {
+      "seat_category_code": "GOPENS",
+      "count": 2902,
+      "mae": 4.0585,
+      "rmse": 7.0195
+    },
+    {
+      "seat_category_code": "TFWS",
+      "count": 2581,
+      "mae": 10.1316,
+      "rmse": 15.0758
+    },
+    {
+      "seat_category_code": "LOPENH",
+      "count": 2439,
+      "mae": 10.5108,
+      "rmse": 14.5396
+    },
+    {
+      "seat_category_code": "LOPENS",
+      "count": 2287,
+      "mae": 4.8872,
+      "rmse": 8.4292
+    },
+    {
+      "seat_category_code": "GOBCH",
+      "count": 1992,
+      "mae": 10.109,
+      "rmse": 13.6637
+    },
+    {
+      "seat_category_code": "LOPENO",
+      "count": 1904,
+      "mae": 9.8101,
+      "rmse": 13.7476
+    },
+    {
+      "seat_category_code": "GSCH",
+      "count": 1745,
+      "mae": 12.0619,
+      "rmse": 15.3388
+    },
+    {
+      "seat_category_code": "GOBCO",
+      "count": 1632,
+      "mae": 8.4335,
+      "rmse": 12.2017
+    }
+  ]
+}

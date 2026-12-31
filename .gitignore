@@ -49,3 +49,26 @@ node_modules/
 *.matplotlib_cache/
 .pytest_cache/
 
+# Oversized local artifacts (>50 MB) — tracked via compressed .csv.gz instead
+dataset/processed/cutoffs_long.csv
+dataset/processed/mhtcet.db
+dataset/raw/pdfs/
+
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+logs/
+
+# Test coverage
+.coverage
+htmlcov/
+coverage/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/

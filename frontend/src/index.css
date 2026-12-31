@@ -28,6 +28,11 @@
   padding: 0;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-main);
@@ -60,10 +65,12 @@ h1, h2, h3, h4, .brand-title {
 .nav-content {
   max-width: 1350px;
   margin: 0 auto;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .brand {
@@ -72,14 +79,16 @@ h1, h2, h3, h4, .brand-title {
   gap: 0.75rem;
   text-decoration: none;
   color: inherit;
+  min-width: 0;
 }
 
 .brand-icon {
-  font-size: 1.8rem;
+  font-size: 1.7rem;
+  flex-shrink: 0;
 }
 
 .brand-title {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--primary-dark);
 }
@@ -93,8 +102,48 @@ h1, h2, h3, h4, .brand-title {
 .nav-tabs {
   display: flex;
   gap: 0.35rem;
-  overflow-x: auto;
-  padding-bottom: 2px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav-secondary-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-secondary-link:hover,
+.nav-secondary-link.active {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-color: #93c5fd;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
 }
 
 .nav-tab {
@@ -141,6 +190,8 @@ h1, h2, h3, h4, .brand-title {
   padding: 1.5rem;
   box-shadow: var(--shadow);
   margin-bottom: 1.5rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .card-title {
@@ -364,6 +415,9 @@ h1, h2, h3, h4, .brand-title {
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 340px;
 }
 
 .data-table tr:hover td {
@@ -416,9 +470,37 @@ h1, h2, h3, h4, .brand-title {
   gap: 1.5rem;
 }
 
+.grid-2 > * {
+  min-width: 0;
+}
+
 @media (max-width: 900px) {
   .grid-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-content {
+    padding: 0.65rem 0.9rem;
+  }
+  .main-content {
+    padding: 1rem 0.85rem;
+  }
+  .card {
+    padding: 1rem;
+  }
+  .brand-title {
+    font-size: 1.05rem;
+  }
+  .nav-tab {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.8rem;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 0.6rem 0.65rem;
+    font-size: 0.8rem;
   }
 }
 

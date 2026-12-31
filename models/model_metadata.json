@@ -1,11 +1,21 @@
 {
-  "best_model_name": "Ridge Regression (SGD/L2)",
-  "validation_mae": 0.1133,
-  "validation_rmse": 0.1415,
-  "validation_r2": 0.9996,
+  "best_model_name": "HistGradientBoosting (Residual Delta)",
+  "selection_split": "2025-26 Validation Set (Strict Anti-Leakage)",
+  "validation_mae": 10.1617,
+  "competitive_tier_val_mae": 2.0547,
+  "validation_rmse": 15.4439,
+  "validation_r2": 0.6342,
+  "test_mae": 9.574,
+  "test_rmse": 13.8977,
+  "test_r2": 0.6345,
+  "uncertainty_80pct_interval": 16.3193,
   "hyperparameters": {
-    "alpha": 10.0,
-    "solver": "auto"
+    "target": "delta_from_prev_year",
+    "max_iter": 150,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 30,
+    "l2_regularization": 5.0
   },
   "target_variable": "cutoff_percentile",
   "feature_cols": [
@@ -45,8 +55,8 @@
     "2026-27"
   ],
   "forecast_year": "2027-28",
-  "total_training_records": 22960,
+  "total_training_records": 128112,
   "test_year": "2026-27",
   "margin_factor": 1.5,
-  "recommendation_margin": 0.17
+  "recommendation_margin": 2.05
 }
