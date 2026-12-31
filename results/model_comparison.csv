@@ -1,6 +1,7 @@
-Model,MAE,MSE,RMSE,R2,Training Time (s),Prediction Time (s)
-Ridge Regression (SGD/L2),0.1133,0.02,0.1415,0.9996,0.12,0.0266
-Random Forest Regressor,0.1168,0.0208,0.1442,0.9996,1.296,0.082
-HistGradientBoosting Regressor,0.1236,0.026,0.1612,0.9994,3.626,0.0513
-Decision Tree Regressor,0.1266,0.0248,0.1574,0.9995,0.21,0.0302
-Previous-Year Baseline,0.2037,0.055,0.2346,0.9988,0.0,0.0003
+Model,Val_MAE_2025,MAE,MSE,RMSE,R2,Training Time (s),Prediction Time (s)
+HistGradientBoosting (Residual Delta),10.1617,9.574,193.1458,13.8977,0.6345,5.905,0.2701
+HistGradientBoosting Regressor,9.6869,10.1215,207.1295,14.392,0.6081,8.66,1.4974
+Random Forest Regressor,10.7647,10.526,219.6626,14.821,0.5844,20.837,0.8991
+Ridge Regression (SGD/L2),10.087,10.6322,214.1535,14.634,0.5948,1.562,0.8137
+Decision Tree Regressor,11.6002,11.0087,253.467,15.9206,0.5204,1.982,0.4917
+Previous-Year Baseline,10.4597,11.4056,313.7872,17.714,0.4063,0.0,0.0012

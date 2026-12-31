@@ -1,0 +1,199 @@
+{
+  "description": "Independent official CET Cell cutoff checks preserving choice codes and 7-decimal percentiles as strings.",
+  "primary_checks": [
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0301224510",
+      "seat_category_code": "GOPENS",
+      "institute_name": "Veermata Jijabai Technological Institute(VJTI), Matunga, Mumbai",
+      "merit_no": 71,
+      "percentile": "99.9923062",
+      "source_page": 258
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0301224610",
+      "seat_category_code": "GOPENS",
+      "institute_name": "Veermata Jijabai Technological Institute(VJTI), Matunga, Mumbai",
+      "merit_no": 243,
+      "percentile": "99.9571751",
+      "source_page": 258
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0627124510",
+      "seat_category_code": "GOPENS",
+      "institute_name": "Pune Institute of Computer Technology",
+      "merit_no": 929,
+      "percentile": "99.7857034",
+      "source_page": 1190
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0627124610",
+      "seat_category_code": "GOPENS",
+      "institute_name": "Pune Institute of Computer Technology",
+      "merit_no": 1378,
+      "percentile": "99.6791809",
+      "source_page": 1190
+    },
+    {
+      "academic_year": "2025-26",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0301224510",
+      "seat_category_code": "GOPENS",
+      "institute_name": "Veermata Jijabai Technological Institute(VJTI), Matunga, Mumbai",
+      "merit_no": 103,
+      "percentile": "99.9522882",
+      "source_page": 272
+    },
+    {
+      "academic_year": "2025-26",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0627124510",
+      "seat_category_code": "GOPENS",
+      "institute_name": "Pune Institute of Computer Technology",
+      "merit_no": 791,
+      "percentile": "99.7116474",
+      "source_page": 1166
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "1600624210",
+      "seat_category_code": "GOPENS",
+      "institute_name": "COEP Technological University",
+      "merit_no": 150,
+      "percentile": "99.9767207",
+      "source_page": 1544
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0614624510",
+      "seat_category_code": "GOPENS",
+      "institute_name": "MIT Academy of Engineering,Alandi, Pune",
+      "merit_no": 14676,
+      "percentile": "96.5594281",
+      "source_page": 1081
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0614624530E",
+      "seat_category_code": "GOPENS",
+      "institute_name": "MIT Academy of Engineering,Alandi, Pune",
+      "merit_no": 18402,
+      "percentile": "95.6935818",
+      "source_page": 1081
+    }
+  ],
+  "extended_checks": [
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0301224510",
+      "seat_category_code": "GOBCS",
+      "institute_name": "Veermata Jijabai Technological Institute(VJTI), Matunga, Mumbai",
+      "merit_no": 120,
+      "percentile": "99.9828568",
+      "source_page": 258
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 2,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0627124510",
+      "seat_category_code": "GOPENS",
+      "institute_name": "Pune Institute of Computer Technology",
+      "merit_no": 1012,
+      "percentile": "99.7668518",
+      "source_page": 1152
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0100550310",
+      "seat_category_code": "GOPENH",
+      "institute_name": "Sant Gadge Baba Amravati University,Amravati",
+      "merit_no": 28070,
+      "percentile": "93.9617023",
+      "source_page": 3
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0100550310",
+      "seat_category_code": "GOPENO",
+      "institute_name": "Sant Gadge Baba Amravati University,Amravati",
+      "merit_no": 15103,
+      "percentile": "96.7906266",
+      "source_page": 3
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0100219110",
+      "seat_category_code": "LOPENS",
+      "institute_name": "Government College of Engineering, Amravati",
+      "merit_no": 29259,
+      "percentile": "93.0716724",
+      "source_page": 1
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0100219110",
+      "seat_category_code": "TFWS",
+      "institute_name": "Government College of Engineering, Amravati",
+      "merit_no": 24536,
+      "percentile": "94.2142883",
+      "source_page": 1
+    },
+    {
+      "academic_year": "2026-27",
+      "cap_round": 1,
+      "seat_list": "MH",
+      "stage": "I",
+      "course_code": "0100219110",
+      "seat_category_code": "EWS",
+      "institute_name": "Government College of Engineering, Amravati",
+      "merit_no": 65351,
+      "percentile": "84.3786315",
+      "source_page": 1
+    }
+  ]
+}

@@ -27,7 +27,11 @@ def generate_all_eda_plots(
     os.makedirs(output_dir, exist_ok=True)
     os.makedirs("report/screenshots", exist_ok=True)
     
-    df = pd.read_csv(cutoffs_path)
+    df = pd.read_csv(cutoffs_path, dtype={"institute_code": str, "course_code": str})
+    top_branches = df["branch_name"].value_counts().head(8).index.tolist()
+    top_cats = df["seat_category_code"].value_counts().head(14).index.tolist()
+    df_top_b = df[df["branch_name"].isin(top_branches)]
+    df_top_c = df[df["seat_category_code"].isin(top_cats)]
     sns.set_theme(style="whitegrid")
     
     # 1. Cutoff Percentile Distribution
@@ -41,8 +45,8 @@ def generate_all_eda_plots(
     plt.savefig("report/screenshots/eda_cutoff_distribution.png", dpi=200)
     plt.close()
     
-    # 2. Year-wise Cutoff Trend
-    year_trends = df.groupby(["academic_year", "branch_name"])["cutoff_percentile"].mean().reset_index()
+    # 2. Year-wise Cutoff Trend (Top 8 Branches)
+    year_trends = df_top_b.groupby(["academic_year", "branch_name"])["cutoff_percentile"].mean().reset_index()
     plt.figure(figsize=(9, 5))
     sns.lineplot(data=year_trends, x="academic_year", y="cutoff_percentile", hue="branch_name", marker="o", linewidth=2)
     plt.title("Branch-wise Mean Cutoff Percentile Movement (2023-24 to 2026-27)", fontsize=11, fontweight="bold")
@@ -65,9 +69,9 @@ def generate_all_eda_plots(
     plt.savefig("report/screenshots/eda_cap_rounds.png", dpi=200)
     plt.close()
     
-    # 4. Branch-wise Box Plot
+    # 4. Branch-wise Box Plot (Top 8 Branches)
     plt.figure(figsize=(9, 5))
-    sns.boxplot(data=df, y="branch_name", x="cutoff_percentile", palette="coolwarm")
+    sns.boxplot(data=df_top_b, y="branch_name", x="cutoff_percentile", palette="coolwarm")
     plt.title("Cutoff Percentile Distribution by Engineering Branch", fontsize=11, fontweight="bold")
     plt.xlabel("Cutoff Percentile", fontsize=9)
     plt.ylabel("Branch", fontsize=9)
@@ -76,10 +80,10 @@ def generate_all_eda_plots(
     plt.savefig("report/screenshots/eda_branch_boxplot.png", dpi=200)
     plt.close()
     
-    # 5. Category-wise Distribution
-    cat_order = df.groupby("seat_category_code")["cutoff_percentile"].median().sort_values(ascending=False).index
+    # 5. Category-wise Distribution (Top 14 Categories)
+    cat_order = df_top_c.groupby("seat_category_code")["cutoff_percentile"].median().sort_values(ascending=False).index
     plt.figure(figsize=(10, 4.5))
-    sns.boxplot(data=df, x="seat_category_code", y="cutoff_percentile", order=cat_order, palette="tab20")
+    sns.boxplot(data=df_top_c, x="seat_category_code", y="cutoff_percentile", order=cat_order, palette="tab20")
     plt.title("Cutoff Distribution by Official Seat Category Code", fontsize=11, fontweight="bold")
     plt.xlabel("Seat Category Code", fontsize=9)
     plt.ylabel("Cutoff Percentile", fontsize=9)

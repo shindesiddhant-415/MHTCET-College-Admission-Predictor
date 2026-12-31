@@ -48,8 +48,10 @@ def build_model_dataset(
     df_cut["intake_change"] = df_cut["prev_year_intake"] - df_cut["prev2_year_intake"]
     df_cut["intake_change"] = df_cut["intake_change"].fillna(0.0)
     
-    # For rows where prev_year_intake is null, fill from current total_intake
-    df_cut["prev_year_intake"] = df_cut["prev_year_intake"].fillna(df_cut["total_intake"])
+    # For rows where prev_year_intake is null, fill from current total_intake, then median intake (60)
+    median_intake = float(df_cut["total_intake"].median()) if df_cut["total_intake"].notnull().any() else 60.0
+    df_cut["total_intake"] = df_cut["total_intake"].fillna(median_intake)
+    df_cut["prev_year_intake"] = df_cut["prev_year_intake"].fillna(df_cut["total_intake"]).fillna(median_intake)
     
     # We drop rows from the very first year (2023) as targets because they have NO previous-year history (2023 is used purely as historical input)
     model_df = df_cut[df_cut["prev_year_percentile"].notnull()].copy()

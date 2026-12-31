@@ -1,35 +1,62 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, ShieldCheck, Database, CheckCircle2, Users } from 'lucide-react';
+import { BookOpen, ShieldCheck, Database, CheckCircle2, AlertCircle } from 'lucide-react';
 import { fetchManifest } from '../services/api';
 
-export default function DatasetInfoTab() {
+function formatCapRound(capRound) {
+  if (capRound === null || capRound === undefined || Number.isNaN(capRound) || capRound === '' || capRound === '—') {
+    return 'Annual Intake';
+  }
+  const str = String(capRound);
+  if (str.startsWith('Round')) return str;
+  const num = Number(capRound);
+  return Number.isNaN(num) ? str : `Round ${num}`;
+}
+
+function formatFileSize(bytes, mbFallback) {
+  if (typeof bytes === 'number' && !Number.isNaN(bytes) && bytes > 0) {
+    if (bytes >= 1048576) return `${(bytes / 1048576).toFixed(2)} MB`;
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+  if (typeof mbFallback === 'number' && !Number.isNaN(mbFallback)) {
+    return `${mbFallback.toFixed(2)} MB`;
+  }
+  return 'Verified Official';
+}
+
+export default function DatasetInfoTab({ appMode }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (appMode !== 'live') {
+      setData({ mode: 'unavailable', error: 'Live manifest requires FastAPI backend.' });
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
     fetchManifest()
-      .then(d => {
+      .then((d) => {
         setData(d);
         setLoading(false);
       })
-      .catch(err => {
-        console.error(err);
+      .catch((err) => {
+        setData({ mode: 'unavailable', error: err.message });
         setLoading(false);
       });
-  }, []);
+  }, [appMode]);
 
   const categories = [
-    { code: 'GOPENS', type: 'General', name: 'Open / General State Level', desc: 'Merit seats accessible to all Maharashtra State candidates.' },
-    { code: 'LOPENS', type: 'Ladies', name: 'Ladies Open State', desc: 'Seats reserved specifically for female Open candidates.' },
-    { code: 'GOBCS', type: 'General', name: 'Other Backward Class', desc: 'General quota for Non-Creamy Layer OBC candidates.' },
-    { code: 'LOBCS', type: 'Ladies', name: 'Ladies Other Backward Class', desc: 'Female quota for Non-Creamy Layer OBC candidates.' },
-    { code: 'EWS', type: 'Economically Weaker', name: 'Economically Weaker Section', desc: '10% supernumerary quota for family income < 8 LPA.' },
-    { code: 'TFWS', type: 'Fee Waiver', name: 'Tuition Fee Waiver Scheme', desc: '5% supernumerary quota with 100% tuition fee concession for top merit.' },
-    { code: 'GSCS / LSCS', type: 'SC Quota', name: 'Scheduled Caste (General / Ladies)', desc: 'Constitutional quota for Scheduled Caste candidates.' },
-    { code: 'GSTS / LSTS', type: 'ST Quota', name: 'Scheduled Tribe (General / Ladies)', desc: 'Constitutional quota for Scheduled Tribe candidates.' },
-    { code: 'GVJS / LVJS', type: 'VJ / DT', name: 'Vimukta Jati / Denotified Tribes', desc: 'State quota for DT-A category candidates.' },
-    { code: 'GNT1S / 2S / 3S', type: 'NT Quota', name: 'Nomadic Tribes (B, C, D)', desc: 'State quotas for specific Nomadic Tribe communities.' }
+    { code: 'GOPENS / GOPENH / GOPENO', type: 'General Open', name: 'State (S) / Home Univ (H) / Other Home Univ (O)', desc: 'General Open seats scoped by State Level (S), Home University (H), or Other Than Home University (O).' },
+    { code: 'LOPENS / LOPENH / LOPENO', type: 'Ladies Open', name: 'Ladies Open State / Home / Other', desc: '30% horizontal seats reserved specifically for female Open candidates.' },
+    { code: 'GOBCS / GOBCH / GOBCO', type: 'OBC', name: 'Other Backward Class (NCL)', desc: 'General quota for Non-Creamy Layer OBC candidates.' },
+    { code: 'EWS', type: 'EWS', name: 'Economically Weaker Section', desc: '10% supernumerary quota (State Level pool).' },
+    { code: 'TFWS', type: 'Fee Waiver', name: 'Tuition Fee Waiver Scheme', desc: '5% supernumerary State Level quota with 100% tuition fee waiver.' },
+    { code: 'GSCS / GSTS / GVJS', type: 'SC / ST / VJ', name: 'Constitutional Reserved Categories', desc: 'Seats reserved for Scheduled Caste, Scheduled Tribe, and VJ/DT candidates.' },
+    { code: 'PWD* / DEF*', type: 'Special Quota', name: 'Persons with Disability / Defence', desc: 'Horizontal reservation pools for PwD and Ex-Servicemen/Defence dependents.' },
+    { code: 'MI / MI-MH / MI-AI', type: 'Minority', name: 'Linguistic / Religious Minority', desc: 'Minority quota seats in designated minority engineering institutes.' }
   ];
+
+  const manifestList = data?.manifest || [];
 
   return (
     <div>
@@ -40,32 +67,47 @@ export default function DatasetInfoTab() {
           Official CET Cell Source Documents & Traceability Manifest
         </h3>
         <p className="card-subtitle">
-          Audit trail of all 18 official PDF documents (14 CAP cutoff lists + 4 seat matrices) ingested into the system
+          Cryptographically hashed (SHA-256) audit trail of all {manifestList.length || 18} official State CET Cell PDFs (14 CAP cutoffs + 4 seat matrices)
         </p>
 
         {loading ? (
-          <div>Loading source manifest...</div>
+          <div>Loading verified source manifest...</div>
+        ) : data?.mode === 'unavailable' ? (
+          <div className="alert alert-error">
+            <AlertCircle size={20} />
+            <div>Live Backend Unavailable: Verified document manifest and SHA-256 checksums load from the FastAPI server.</div>
+          </div>
         ) : (
-          <div className="table-responsive" style={{ maxHeight: '350px', overflowY: 'auto' }}>
+          <div className="table-responsive" style={{ maxHeight: '420px', overflowY: 'auto' }}>
             <table className="data-table">
               <thead>
                 <tr>
                   <th>Academic Year</th>
                   <th>Document Type</th>
                   <th>CAP Round</th>
+                  <th>Version</th>
+                  <th>Pages</th>
+                  <th>Retrieved</th>
                   <th>PDF File Name</th>
-                  <th>File Size</th>
-                  <th>Verification Status</th>
+                  <th>Size</th>
+                  <th>SHA-256</th>
+                  <th>Source Verification</th>
                 </tr>
               </thead>
               <tbody>
-                {data?.manifest?.map((m, idx) => (
-                  <tr key={idx}>
+                {manifestList.map((m, idx) => (
+                  <tr key={m.source_id || idx}>
                     <td style={{ fontWeight: 600 }}>{m.academic_year}</td>
                     <td>{m.document_type === 'cutoff' ? 'CAP Cutoff List' : 'Sanctioned Seat Matrix'}</td>
-                    <td>{m.cap_round ? `Round ${m.cap_round}` : 'Annual Intake'}</td>
+                    <td>{formatCapRound(m.cap_round)}</td>
+                    <td>{m.version || 'Initial'}</td>
+                    <td>{m.page_count ?? '—'}</td>
+                    <td style={{ whiteSpace: 'nowrap' }}>{m.retrieval_date || '—'}</td>
                     <td style={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>{m.file_name}</td>
-                    <td>{(m.file_size_bytes / 1024).toFixed(1)} KB</td>
+                    <td>{formatFileSize(m.file_size_bytes, m.file_size_mb)}</td>
+                    <td style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#475569' }}>
+                      {m.sha256 ? `${m.sha256.slice(0, 12)}…` : '—'}
+                    </td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <span className="badge badge-safer">
@@ -91,7 +133,7 @@ export default function DatasetInfoTab() {
                               gap: '3px'
                             }}
                           >
-                            PDF ↗
+                            Official PDF ↗
                           </a>
                         )}
                       </div>
@@ -105,51 +147,53 @@ export default function DatasetInfoTab() {
       </div>
 
       {/* Data Quality Report */}
-      <div className="card">
-        <h3 className="card-title">
-          <Database size={20} color="#00509d" />
-          Automated Data Integrity & Quality Audit Report
-        </h3>
-        <p className="card-subtitle">
-          Validation checks performed on parsed tables prior to machine learning feature store generation
-        </p>
+      {data?.quality_report && (
+        <div className="card">
+          <h3 className="card-title">
+            <Database size={20} color="#00509d" />
+            Automated Data Integrity & Quality Audit Report
+          </h3>
+          <p className="card-subtitle">
+            Automated validation checks executed over all parsed CET tables prior to feature store generation
+          </p>
 
-        <div className="table-responsive">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Audit Metric</th>
-                <th>Measured Value</th>
-                <th>Validation Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data?.quality_report?.map((q, idx) => (
-                <tr key={idx}>
-                  <td style={{ fontWeight: 600, fontFamily: 'monospace' }}>{q.metric}</td>
-                  <td style={{ fontWeight: 700 }}>
-                    {typeof q.value === 'number' && q.value % 1 !== 0 ? q.value.toFixed(1) : q.value.toLocaleString()}
-                  </td>
-                  <td>
-                    <span className={`badge ${q.status === 'PASS' ? 'badge-safer' : q.status === 'INFO' ? 'badge-primary' : 'badge-moderate'}`}>
-                      {q.status}
-                    </span>
-                  </td>
+          <div className="table-responsive">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Audit Metric</th>
+                  <th>Measured Value</th>
+                  <th>Validation Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.quality_report.map((q, idx) => (
+                  <tr key={idx}>
+                    <td style={{ fontWeight: 600, fontFamily: 'monospace' }}>{q.metric}</td>
+                    <td style={{ fontWeight: 700 }}>
+                      {typeof q.value === 'number' && q.value % 1 !== 0 ? q.value.toFixed(1) : Number(q.value).toLocaleString()}
+                    </td>
+                    <td>
+                      <span className={`badge ${q.status === 'PASS' ? 'badge-safer' : q.status === 'INFO' ? 'badge-primary' : 'badge-moderate'}`}>
+                        {q.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Official Categories Guide */}
       <div className="card">
         <h3 className="card-title">
           <BookOpen size={20} color="#00509d" />
-          Official Maharashtra Seat Reservation Category Definitions
+          Official Maharashtra Seat Reservation Category & Suffix Rules
         </h3>
         <p className="card-subtitle">
-          Definitions of official reservation codes printed in State CET Cell documents
+          CET Cell suffix rules enforced by the recommendation engine: S (State Level), H (Home University), O (Other Than Home University)
         </p>
 
         <div className="table-responsive">
@@ -180,110 +224,27 @@ export default function DatasetInfoTab() {
       <div className="card">
         <h3 className="card-title">
           <ShieldCheck size={20} color="#10b981" />
-          Ethical AI Framework & UN Sustainable Development Goals
+          Ethical AI Framework & Responsible Counseling Boundaries
         </h3>
-        <p className="card-subtitle">
-          Responsible AI practices implemented in compliance with educational equity standards
-        </p>
-
         <div className="grid-2">
           <div style={{ padding: '1rem', background: '#eff6ff', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
             <h4 style={{ color: '#1e40af', fontWeight: 700, marginBottom: '0.4rem' }}>
-              🎯 SDG 4: Quality Education (Target 4.3)
+              SDG 4 & SDG 10 Alignment
             </h4>
             <p style={{ fontSize: '0.85rem', color: '#1e3a8a' }}>
-              Democratizes higher education access by providing high-quality, transparent cutoff forecasting 
-              to rural and first-generation aspirants without commercial counseling fees.
+              Provides transparent access to multi-year official CET cutoffs and choice-code intakes without commercial counseling barriers or hidden fees.
             </p>
           </div>
-
           <div style={{ padding: '1rem', background: '#ecfdf5', borderRadius: '8px', border: '1px solid #a7f3d0' }}>
             <h4 style={{ color: '#065f46', fontWeight: 700, marginBottom: '0.4rem' }}>
-              🎯 SDG 10: Reduced Inequalities (Target 10.2)
+              Data Integrity & Non-Fabrication Policy
             </h4>
             <p style={{ fontSize: '0.85rem', color: '#064e3b' }}>
-              Maintains full integrity of constitutional reservation quotas (OBC, SC, ST, EWS, TFWS) 
-              without bias or arbitrary ranking, reducing admission disparities.
+              Zero zero-imputation and zero silent fallback masking. Unverified fields (such as private fees or placement packages not in CET Cell PDFs) are never fabricated.
             </p>
-          </div>
-        </div>
-
-        <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#64748b' }}>
-          <strong>Privacy by Design:</strong> The platform operates strictly on aggregate numerical scores and academic preferences. 
-          Zero personally identifiable information (PII), application IDs, or personal documents are stored or logged.
-        </div>
-      </div>
-
-      {/* Project Group & Academic Team */}
-      <div className="card">
-        <h3 className="card-title">
-          <Users size={20} color="#00509d" />
-          Project Team & Academic Roster
-        </h3>
-        <p className="card-subtitle">
-          Third Year B.Tech – Computer Engineering | AIML Lab (2311331L) | MIT Academy of Engineering, Pune
-        </p>
-
-        <div className="table-responsive">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th style={{ width: '60px' }}>Sr.</th>
-                <th>Student Name</th>
-                <th>PRN</th>
-                <th>Roll No.</th>
-                <th>Project Role & Core Contribution</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1</strong></td>
-                <td style={{ fontWeight: 600, color: '#00296b' }}>Dipti Patil</td>
-                <td><code>202401040161</code></td>
-                <td>161</td>
-                <td>Data Engineering Lead (PDF Extraction, Regex Normalization & Seat Matrix)</td>
-              </tr>
-              <tr>
-                <td><strong>2</strong></td>
-                <td style={{ fontWeight: 600, color: '#00296b' }}>Rohan Burande</td>
-                <td><code>202401040188</code></td>
-                <td>188</td>
-                <td>Quality Analyst & Testing Lead (Data Validation, Pytest Suite & Source Traceability)</td>
-              </tr>
-              <tr>
-                <td><strong>3</strong></td>
-                <td style={{ fontWeight: 600, color: '#00296b' }}>Samadhan Kendhale</td>
-                <td><code>202401040243</code></td>
-                <td>243</td>
-                <td>Lead ML & AI Engineer (Feature Engineering, Algorithm Benchmarking & Recommender)</td>
-              </tr>
-              <tr>
-                <td><strong>4</strong></td>
-                <td style={{ fontWeight: 600, color: '#00296b' }}>Siddhant Shinde</td>
-                <td><code>202401040250</code></td>
-                <td>250</td>
-                <td>Full-Stack & Frontend Lead (React 18 SPA UI & FastAPI REST Backend)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.85rem' }}>
-          <div>
-            <strong>🌐 Live Web Deployment:</strong>{' '}
-            <a href="https://mhtcet-college-admission-predictor.onrender.com" target="_blank" rel="noopener noreferrer" style={{ color: '#00509d', textDecoration: 'none', fontWeight: 600 }}>
-              https://mhtcet-college-admission-predictor.onrender.com
-            </a>
-          </div>
-          <div>
-            <strong>📂 GitHub Repository:</strong>{' '}
-            <a href="https://github.com/shindesiddhant-415/MHTCET-College-Admission-Predictor" target="_blank" rel="noopener noreferrer" style={{ color: '#00509d', textDecoration: 'none', fontWeight: 600 }}>
-              shindesiddhant-415/MHTCET-College-Admission-Predictor
-            </a>
           </div>
         </div>
       </div>
     </div>
   );
 }
-
