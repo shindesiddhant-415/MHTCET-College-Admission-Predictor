@@ -37,10 +37,16 @@ def validate_datasets(
     key_cols = ["academic_year", "cap_round", "course_code", "seat_pool", "seat_category_code", "stage_code"]
     duplicate_count = df_cut.duplicated(subset=key_cols).sum()
     
-    # 5. Unmatched institute or course codes
-    cut_courses = set(df_cut["course_code"].unique())
-    sm_courses = set(df_sm["course_code"].unique())
-    unmatched_courses = len(cut_courses - sm_courses)
+    # 5. Unmatched, missing, and unexpected courses (accounting for explicit legacy institute code mapping 06006 -> 16006)
+    legacy_inst_map = {"06006": "16006"}
+    cut_courses = set(df_cut["course_code"].astype(str).str.zfill(10).unique())
+    sm_courses = set(df_sm["course_code"].astype(str).str.zfill(10).unique())
+    normalized_cut_courses = {
+        (legacy_inst_map.get(c[:5], c[:5]) + c[5:]) for c in cut_courses
+    }
+    unmatched_courses = len(normalized_cut_courses - sm_courses)
+    missing_in_cutoffs = len(sm_courses - normalized_cut_courses)
+    bad_code_format = int((~df_cut["course_code"].astype(str).str.match(r'^\d{10}[A-Z]*$')).sum())
     
     # 6. Overall validity
     valid_rows_count = total_rows - (invalid_pct_count + missing_pct_count + duplicate_count)
@@ -51,7 +57,9 @@ def validate_datasets(
         {"metric": "rows_with_missing_percentiles", "value": missing_pct_count, "status": "PASS" if missing_pct_count == 0 else "FAIL"},
         {"metric": "rows_with_invalid_values", "value": invalid_pct_count + invalid_merit_count, "status": "PASS" if (invalid_pct_count + invalid_merit_count) == 0 else "FAIL"},
         {"metric": "duplicate_rows", "value": duplicate_count, "status": "PASS" if duplicate_count == 0 else "FAIL"},
-        {"metric": "unmatched_institutes_courses", "value": unmatched_courses, "status": "PASS" if unmatched_courses == 0 else "WARN"},
+        {"metric": "unmatched_unexpected_courses", "value": unmatched_courses, "status": "PASS" if unmatched_courses == 0 else "WARN"},
+        {"metric": "missing_seat_matrix_courses_in_cutoffs", "value": missing_in_cutoffs, "status": "INFO"},
+        {"metric": "invalid_choice_code_format", "value": bad_code_format, "status": "PASS" if bad_code_format == 0 else "FAIL"},
         {"metric": "source_traceable_rows", "value": traceable_rows, "status": "PASS" if traceable_rows == total_rows else "WARN"},
         {"metric": "seat_matrix_total_rows", "value": len(df_sm), "status": "INFO"},
         {"metric": "distinct_institutes", "value": df_cut["institute_code"].nunique(), "status": "INFO"},
